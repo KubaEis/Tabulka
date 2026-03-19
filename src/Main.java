@@ -10,7 +10,7 @@ public class Main {
 
     public static void main(String[] args) {
         Pattern JMENO = Pattern.compile("^[\\p{L}][\\p{L}'-]{1,}$");
-        Pattern DATUM_PATTERN = Pattern.compile("^(3[01]|[12]\\d|[1-9])\\. " + "(1[0-2]|[1-9])\\. " + "(19|20)\\d{2}$");
+        Pattern DATUM_PATTERN = Pattern.compile("^((3[0-1]|2[0-9]|1[0-9]|[1-9])\\. )" + "((1)[0-2]|[1-9]\\. )" + "[0-9]{1,4}$");
         Pattern TELEFON_PATTERN = Pattern.compile("^[1-9]\\d{2} \\d{3} \\d{3}$");
         Pattern EMAIL_PATTERN = Pattern.compile("^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$");
         String hlavicka = "";
@@ -26,12 +26,9 @@ public class Main {
 
                 writer.write(hlavicka);
                 writer.newLine();
-                while((reader.readLine()) != null){
-                    String text = "";
-                    text = text+reader.readLine();
-                    System.out.println(text);
-
-                    String[] cols = text.split(",");
+                String radek;
+                while ((radek = reader.readLine()) != null) {  // ← uloží řádek do proměnné
+                    String[] cols = radek.split(",");           // ← použiješ tu samou proměnnou
 
                     String jmeno    = cols[0].trim();
                     String prijmeni = cols[1].trim();
@@ -39,7 +36,10 @@ public class Main {
                     String telefon  = cols[3].trim();
                     String email    = cols[4].trim();
 
-                    if (!DATUM_PATTERN.matcher(datum).matches()) {
+                    if (DATUM_PATTERN.matcher(datum).matches()) {
+                        String[] datumSplit = datum.split("\\. "); // ← split podle tečky s mezerou
+                        datum = datumSplit[1] + ". " + datumSplit[0] + ". " + datumSplit[2];
+                    }else{
                         datum = "*";
                     }
                     if (!TELEFON_PATTERN.matcher(telefon).matches()) {
