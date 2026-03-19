@@ -39,8 +39,19 @@ public class Main {
                     if (DATUM_PATTERN.matcher(datum).matches()) {
                         String[] datumSplit = datum.split("\\. "); // ← split podle tečky s mezerou
                         datum = datumSplit[1] + ". " + datumSplit[0] + ". " + datumSplit[2];
-                    }else{
-                        datum = "*";
+                    } else {
+                        String normalized = datum.replaceAll("[.\\-/]", " ").trim();
+                        String[] datumSplit = normalized.split("\\s+");
+                        if (datumSplit.length == 3) {
+                            if (datumSplit[0].length() == 4) {
+                                datum = Integer.parseInt(datumSplit[2]) + ". " + Integer.parseInt(datumSplit[1]) + ". " + datumSplit[0];
+                            } else {
+                                datum = Integer.parseInt(datumSplit[1]) + ". " + Integer.parseInt(datumSplit[0]) + ". " + datumSplit[2];
+                            }
+                        } else {
+                            System.out.println(datum);
+                            datum = "*";
+                        }
                     }
                     if (!TELEFON_PATTERN.matcher(telefon).matches()) {
                         String cifry = telefon.replaceAll("[^0-9]", "");
@@ -57,9 +68,9 @@ public class Main {
                                 .replaceAll("\\p{InCombiningDiacriticalMarks}", "");
                     }
 
-                    for (String col : cols) {
+                    /*for (String col : cols) {
                         System.out.println(col);
-                    }
+                    }*/
                     writer.write(jmeno+", "+prijmeni+", "+datum+", "+telefon+", "+email);
                     writer.newLine();
                 }
